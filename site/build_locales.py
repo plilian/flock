@@ -376,6 +376,7 @@ def localize_html(source: str, slug: str, config: dict, page: str) -> str:
     alternates.append(f'  <link rel="alternate" hreflang="x-default" href="{mapping["en"]}">')
     source = source.replace("</head>", "\n".join(alternates) + "\n</head>", 1)
 
+    source = source.replace("/og/tool-flock-en.jpg", f"/og/tool-flock-{slug}.jpg")
     language_nav = render_language_nav(slug, page, config["language_label"])
     source = re.sub(r'<div class="language-nav"[^>]*>.*?</div>', lambda _: language_nav, source, count=1, flags=re.S)
     return source
